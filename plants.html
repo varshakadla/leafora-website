@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leafora Products</title>
+    <link rel="stylesheet" href="style1.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+    <div class="plantpot-container">
+        <div class="header">
+            <div class="logo">
+                    <span>L</span>eafo<i class="fa-solid fa-plant-wilt"></i>a
+            </div>
+            <div class="links">
+                <a href="index.html">Home</a>
+
+                <div class="dropdown">
+                    <a href="#" id="productBtn">Products <i class="fa-solid fa-angle-down" style="color: white"></i></a>
+                    <ul class="dropdown-menu" id="dropdownMenu">
+                        <li><a href="plants.html?category=plants">Plants</a></li>
+                        <li><a href="plants.html?category=pots">Pots</a></li>
+                    </ul>
+                </div>
+
+                <a href="contact.html">Contact</a>
+                <a href="cart.html"><i class="fa-solid fa-cart-arrow-down" style="color: white;"></i><span id="cartCount">0</span></a>
+
+            </div>
+        </div>
+
+        <!-- ------------------ Main content ------- -->
+        <div class="column-container">
+            <div class="filter-side">
+                <p class="browse">Browse By</p>
+
+                <div class="side-list">
+                    <a href="index.html#new-arrivals">New Arrivals</a><br>
+                    <a href="#" onclick="filterCategory('all')">All Products</a><br>
+                    <a href="#" onclick="filterCategory('plants')">Plants</a><br>
+                    <a href="#" onclick="filterCategory('pots')">Pots</a><br>
+
+                </div>
+
+                <p class="filter">Filter By</p>
+
+                <!-- PRICE -->
+                 <div class="max-price">
+                <label for="price">Price</label>
+                    <input type="range" id="priceRange" min="100" max="1000" value="1000">
+                    <p>Max Price: ₹<span id="priceValue">1000</span></p>
+                </div>
+            </div>
+            
+
+            <!-- ------------Right Side-------------- -->
+
+            <div class="plant-side">
+                <h2 id="heading">All Products</h2>
+                <p id="noProductMsg">No Products Found</p>
+                
+                 <div class="products">
+
+            <!-- ----------------item-plants------------ -->
+                
+                    <div class="item-plants" data-price="130">
+                        <img src="Images/Plants/PHILODENDRON.jpg">
+                        <a class="name"  href="about.html#Philodendron">PHILODENDRON</a>
+                        <p>₹130</p>
+                        <button data-name="PHILODENDRON" data-price="130" class="add-cart" data-image="Images/Plants/PHILODENDRON.jpg">Add to Cart</button>
+                    </div>
+
+                    <div class="item-plants" data-price="350">
+                        <img src="Images/Plants/BIRD'S NEST FERN.jpg">
+                        <a class="name" href="about.html#birdsnestfern">BIRD'S NEST FERN</a>
+                        <p>₹350</p>
+                        <button data-name="BIRD'S NEST FERN" data-price="350" class="add-cart" data-image="Images/Plants/BIRD'S NEST FERN.jpg">Add to Cart</button>
+                    </div>
+
+                    <div class="item-plants" data-price="150">
+                        <img src="Images/Plants/Pothos.jpg">
+                        <a class="name" href="about.html#Pothos">POTHOS</a>
+                        <p>₹150</p>
+                        <button data-name="POTHOS" data-price="150"  class="add-cart" data-image="Images/Plants/Pothos.jpg">Add to Cart</button>
+                    </div>
+
+                    <div class="item-plants" data-price="300">
+                        <img src="Images/Plants/ZZ PLANT.webp">
+                        <a class="name" href="about.html#ZZPlant">ZZ PLANT</a>
+                        <p>₹300</p>
+                        <button data-name="ZZ Plant" data-price="300" class="add-cart" data-image="Images/Plants/ZZ PLANT.webp">Add to Cart</button>
+                    </div>
+
+                    <div class="item-plants" data-price="200">
+                        <img src="Images/Plants/CAST IRON PLANT.jpg">
+                        <a class="name" href="about.html#CastIronPlant">CAST IRON PLANT</a>
+                        <p>₹200</p>     
+                        <button data-name="CAST IRON PLANT" data-price="200" class="add-cart" data-image="Images/Plants/CAST IRON PLANT.jpg">Add to Cart</button>
+                    </div>
+
+                    <div class="item-plants" data-price="320">
+                        <img src="Images/Plants/CHINESE EVERGREEN.jpg">
+                        <a class="name" href="about.html#ChineseEvergreen">CHINESE EVERGREEN</a>
+                        <p>₹300</p>
+                        <button data-name="CHINESE EVERGREEN" data-price="320" class="add-cart" data-image="Images/Plants/CHINESE EVERGREEN.jpg" >Add to Cart</button>
+                    </div>
+
+                    <div class="item-plants" data-price="400">
+                        <img src="Images/Plants/Money Plant.webp">
+                        <a class="name" href="about.html#MoneyPlant">MONEY PLANT</a>
+                        <p>₹400</p>
+                        <button data-name="MONEY PLANT" data-price="400" class="add-cart" data-image="Images/Plants/Money Plant.webp">Add to Cart</button>
+                    </div>
+
+                    <div class="item-plants" data-price="450">
+                        <img src="Images/Plants/PARLOR PALM.webp">
+                        <a class="name" href="about.html#ParlorPalm">PARLOR PALM</a>
+                        <p>₹450</p>
+                        <button data-name="PARLOR PALM" data-price="450" class="add-cart" data-image="Images/Plants/PARLOR PALM.webp">Add to Cart</button>
+                    </div>
+
+                    <div class="item-plants" data-price="300">
+                        <img src="Images/Plants/PEACE LILY.webp">
+                        <a class="name" href="about.html#PeaceLily">PEACE LILY</a>
+                        <p>₹300</p>
+                        <button data-name="PEACE LILY" data-price="300" class="add-cart" data-image="Images/Plants/PEACE LILY.webp">Add to Cart</button>
+                    </div>
+
+                    <div class="item-plants" data-price="130">
+                        <img src="Images/Plants/PHILODENDRON.jpg">
+                        <a class="name"  href="about.html#Philodendron">PHILODENDRON</a>
+                        <p>₹130</p>
+                        <button data-name="PHILODENDRON" data-price="130" class="add-cart" data-image="Images/Plants/PHILODENDRON.jpg">Add to Cart</button>
+                    </div>
+                    
+                <!-- --------------Pots------------------------- -->
+                    <div class="item-pots" data-price="350">
+                        <img src="Images/Pots/Ceramic Pots.jpg">
+                        <a class="name" href="about.html#Pots">Ceramic Pot</a>
+                        <p>₹350</p>
+                        <button class="add-cart" data-name="Ceramic Pot" data-price="350" data-image="Images/Pots/Ceramic Pots.jpg">Add to Cart</button>
+                    </div>
+
+                    <div class="item-pots" data-price="800">
+                        <img src="Images/Pots/Large Metal.jpg">
+                        <a class="name" href="about.html#Pots">Metal Pot</a>
+                        <p>₹800</p>
+                        <button class="add-cart" data-name="Metal Pot" data-price="800" data-image="Images/Pots/Large Metal.jpg">Add to Cart</button>
+                    </div>
+
+                    <div class="item-pots" data-price="250">
+                        <img src="Images/Pots/Fiberglass Pots.jpg">
+                        <a class="name" href="about.html#Pots">Fiberglass Pots</a>
+                        <p>₹250</p>
+                        <button class="add-cart" data-name="Fiberglass Pots" data-price="250" data-image="Images/Pots/Fiberglass Pots.jpg">Add to Cart</button>
+                    </div>
+
+                    <div class="item-pots" data-price="150">
+                        <img src="Images/Pots/Plastic Pot.webp">
+                        <a class="name" href="about.html#Pots">Plastic Pot</a>
+                        <p>₹150</p>
+                        <button class="add-cart" data-name="Plastic Pot" data-price="150" data-image="Images/Pots/Plastic Pot.webp">Add to Cart</button>
+                    </div>
+
+                    <div class="item-pots" data-price="900">
+                        <img src="Images/Pots/Stone Pots.jpg">
+                        <a class="name" href="about.html#Pots">Stone Pots</a>
+                        <p>₹900</p>
+                        <button class="add-cart" data-name="Stone Pots" data-price="900" data-image="Images/Pots/Stone Pots.jpg">Add to Cart</button>
+                    </div>
+
+                    <div class="item-pots" data-price="700">
+                        <img src="Images/Pots/Terracotta Pots.jpg">
+                        <a class="name" href="about.html#Pots">Terracotta Pots</a>
+                        <p>₹700</p>
+                        <button class="add-cart" data-name="Terracotta Pots" data-price="700"  data-image="Images/Pots/Terracotta Pots.jpg">Add to Cart</button>
+                    </div>
+
+                    <div class="item-pots" data-price="500">
+                        <img src="Images/Pots/Wooden Pots.jpg">
+                        <a class="name" href="about.html#Pots">Wooden Pots</a>
+                        <p>₹500</p>
+                        <button class="add-cart" data-name="Wooden Pots" data-price="500" data-image="Images/Pots/Wooden Pots.jpg">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+    <script>
+        //--------------------- Drop Down Product Code ------------------
+        const btn = document.getElementById("productBtn");
+        const menu = document.getElementById("dropdownMenu");
+
+        btn.addEventListener("click", function(e) {
+            e.preventDefault(); // stop page jump
+            menu.classList.toggle("show");
+        });
+
+        document.addEventListener("click", function(e) {
+            if (!btn.contains(e.target) && !menu.contains(e.target)) {
+                menu.classList.remove("show");
+            }
+        });
+    //------------ Filter Code ----------------------
+    
+        let currentCategory = "all";
+
+        function filterCategory(category, updateURL = true) {
+            currentCategory = category;
+
+            let price = priceRange.value;
+
+            if (updateURL) {
+                window.history.replaceState({}, "", `?category=${category}&price=${price}`);
+            }
+
+            applyFilters();
+        }
+
+        const priceRange = document.getElementById("priceRange");
+        const priceValue = document.getElementById("priceValue");
+
+        
+        priceRange.addEventListener("input", function() {
+            priceValue.innerText = priceRange.value;
+
+            window.history.replaceState({}, "", `?category=${currentCategory}&price=${priceRange.value}`);
+
+            applyFilters();
+        });
+
+        function applyFilters() {
+            let items = document.querySelectorAll(".item-plants, .item-pots");
+            let heading = document.getElementById("heading");
+            let msg = document.getElementById("noProductMsg");
+
+            let maxPrice = parseInt(priceRange.value);
+            let visibleItems = 0;
+
+            // Heading
+            if (currentCategory === "all") {
+                heading.innerText = "All Products";
+            } else if (currentCategory === "plants") {
+                heading.innerText = "Plants";
+            } else {
+                heading.innerText = "Pots";
+            }
+
+            items.forEach(item => {
+                let price = parseInt(item.getAttribute("data-price"));
+
+                let isPlant = item.classList.contains("item-plants");
+                let isPot = item.classList.contains("item-pots");
+
+                let categoryMatch =
+                    currentCategory === "all" ||
+                    (currentCategory === "plants" && isPlant) ||
+                    (currentCategory === "pots" && isPot);
+
+                let priceMatch = price <= maxPrice;
+
+                if (categoryMatch && priceMatch) {
+                    item.style.display = "block";
+                    visibleItems++;
+                } else {
+                    item.style.display = "none";
+                }
+            });
+
+            // No product message
+            msg.style.display = (visibleItems === 0) ? "block" : "none";
+        }
+
+        document.addEventListener("DOMContentLoaded", function () {
+            const params = new URLSearchParams(window.location.search);
+
+            const category = params.get("category");
+            const price = params.get("price");
+
+            if (category === "plants" || category === "pots") {
+                currentCategory = category;
+            } else {
+                currentCategory = "all";
+            }
+
+            if (price) {
+                priceRange.value = price;
+                priceValue.innerText = price;
+            }
+
+            applyFilters();
+        });
+
+        //------------------------- Add to Cart------------------------------
+
+        document.querySelectorAll(".add-cart").forEach(btn => {
+            btn.addEventListener("click", function() {
+
+                let name = this.getAttribute("data-name");
+                let price = this.getAttribute("data-price");
+                let image = this.getAttribute("data-image");
+
+                let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+                let existing = cart.find(item => item.name === name);
+
+                if (existing) {
+                    existing.qty += 1;
+                } else {
+                    cart.push({ name, price, image, qty: 1 });
+                }
+
+                localStorage.setItem("cart", JSON.stringify(cart));
+
+                updateCartCount();  // ⭐ THIS IS IMPORTANT
+
+            });
+        });
+
+        // ---------------Cart Count----------------------------
+
+        function updateCartCount() {
+            let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+            let count = 0;
+
+            cart.forEach(item => {
+                count += item.qty;
+            });
+
+            let badge = document.getElementById("cartCount");
+
+            if (badge) {
+                badge.innerText = count;
+            }
+        }
+
+        updateCartCount();    
+    </script>
+</body>
+</html>

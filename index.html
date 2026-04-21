@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="style1.css">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <title>Leafora</title>
+</head>
+<body>
+    <div class="main-container">
+        <!-- Header -->
+        <div class="header">
+            <div class="logo">
+                    <span>L</span>eafo<i class="fa-solid fa-plant-wilt"></i>a
+            </div>
+            <div class="links">
+                <a href="index.html">Home</a>
+                <div class="dropdown">
+                    <a href="#" id="productBtn">Products <i class="fa-solid fa-angle-down" style="color: white;"></i></a>
+
+                    <ul class="dropdown-menu" id="dropdownMenu">
+                        <li><a href="plants.html?category=plants">Plants</a></li>
+                        <li><a href="plants.html?category=pots">Pots</a></li>
+                    </ul>
+                </div>
+                <a href="contact.html">Contact</a>
+                <a href="cart.html"><i class="fa-solid fa-cart-arrow-down" style="color: white;"></i><span id="cartCount">0</span></a>
+            </div>
+        </div>
+
+        <!-- Body Part -->
+         <div class="body-content">
+            <p class="tagline">Bring <span>Nature</span> Indoors</p>
+            <p class="tag-description">Discover beautiful indoor plants and stylish pots</p>
+         </div>
+
+         <div class="btn-shop">
+            <a href="plants.html" class="btn">Shop Now</a>
+         </div>
+
+    </div>
+
+    <div class="second-container" id="new-arrivals">
+        <p class="new-arrival">New Arrivals</p>
+        <div class="image-division">
+            <div class="image-card">
+                <img src="Images/Plants/BIRD'S NEST FERN.jpg" alt="img1">
+                <a class="name" href="about.html#birdsnestfern">BIRD'S NEST FERN</a>
+                <p class="price">Rs.350</p>
+                <button href="plants.html" class="add-cart">Add to Cart</button >
+            </div>
+            <div class="image-card">
+                <img src="Images/Plants/PHILODENDRON.jpg" alt="img2">
+                <a class="name"  href="about.html#Philodendron">PHILODENDRON</a>
+                <p class="price">Rs.130</p>
+                <button  href="plants.html" class="add-cart">Add to Cart</button >
+            </div>
+            <div class="image-card">
+                <img src="Images/Pots/Ceramic Pots.jpg" alt="img3">
+                <a class="name">Ceramic Pots</a>
+                <p class="price">Rs.350</p>
+                <button  href="plants.html" class="add-cart">Add to Cart</button >
+            </div>
+            <div class="image-card">
+                <img src="Images/Pots/Large Metal.jpg" alt="img4">
+                <a class="name">Large Metal</a>
+                <p class="price">Rs.800</p>
+                <button  href="plants.html" class="add-cart">Add to Cart</button >
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        const btn = document.getElementById("productBtn");
+        const menu = document.getElementById("dropdownMenu");
+
+        btn.addEventListener("click", function(e) {
+            e.preventDefault(); 
+            menu.classList.toggle("show");
+        });
+
+        document.addEventListener("click", function(e) {
+            if (!btn.contains(e.target) && !menu.contains(e.target)) {
+                menu.classList.remove("show");
+            }
+        });
+
+        window.addEventListener("load", function () {
+            const params = new URLSearchParams(window.location.search);
+            const category = params.get("category");
+
+            if (category) {
+                currentCategory = category;
+            }
+
+            applyFilters(); 
+        });
+
+        function updateCartCount() {
+            let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+            let count = 0;
+
+            cart.forEach(item => {
+                count += item.qty;
+            });
+
+            let badge = document.getElementById("cartCount");
+
+            if (badge) {
+                badge.innerText = count;
+            }
+        }
+
+        // run on page load
+        updateCartCount();
+    
+    </script>
+</body>
+</html>
+
+<!-- https://www.gardendesign.com/houseplants/best-indoor.html -->

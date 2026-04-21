@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment - Leafora</title>
+    <link rel="stylesheet" href="style1.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+        <div class="header">
+            <div class="logo">
+                    <span>L</span>eafo<i class="fa-solid fa-plant-wilt"></i>a
+            </div>
+            <div class="links">
+                <a href="index.html">Home</a>
+                <div class="dropdown">
+                    <a href="#" id="productBtn">Products <i class="fa-solid fa-angle-down" style="color: white;"></i></a>
+
+                    <ul class="dropdown-menu" id="dropdownMenu">
+                        <li><a href="plants.html?category=plants">Plants</a></li>
+                        <li><a href="plants.html?category=pots">Pots</a></li>
+                    </ul>
+                </div>
+                <a href="contact.html">Contact</a>
+                <a href="cart.html"><i class="fa-solid fa-cart-arrow-down" style="color: white;"></i><span id="cartCount">0</span></a>
+            </div>
+        </div>
+
+
+    <div class="payment-container">
+        <h2>Choose Payment Method</h2>
+
+        <div class="payment-options">
+            <label>
+                <input type="radio" name="payment" value="upi">
+                UPI (GPay / PhonePe / Paytm)
+            </label>
+
+            <label>
+                <input type="radio" name="payment" value="bank">
+                Net Banking
+            </label>
+
+            <label>
+                <input type="radio" name="payment" value="cod">
+                Cash on Delivery (+₹20)
+            </label>
+        </div>
+
+        <div class="payment-total">
+            <h3>Total: ₹<span id="finalTotal">0</span></h3>
+        </div>
+
+        <button id="payBtn">Place Order</button>
+    </div>
+
+    <script>
+        //--------------------- Drop Down Product Code ------------------
+        const btn = document.getElementById("productBtn");
+        const menu = document.getElementById("dropdownMenu");
+
+        btn.addEventListener("click", function(e) {
+            e.preventDefault(); 
+            menu.classList.toggle("show");
+        });
+
+        document.addEventListener("click", function(e) {
+            if (!btn.contains(e.target) && !menu.contains(e.target)) {
+                menu.classList.remove("show");
+            }
+        });
+
+        // ----------Cart Count Updation------
+        function updateCartCount() {
+            let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+            let count = 0;
+
+            cart.forEach(item => {
+                count += item.qty;
+            });
+
+            let badge = document.getElementById("cartCount");
+
+            if (badge) {
+                badge.innerText = count;
+            }
+        }
+
+        // run on page load
+        updateCartCount();
+
+
+        //------------------------- Payment Total Amout---------------------------------
+        document.addEventListener("DOMContentLoaded", function () {
+
+            let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+            let total = 0;
+
+            cart.forEach(item => {
+                let price = parseInt(item.price) || 0;
+                let quantity = parseInt(item.quantity) || 1;
+
+                total += price * quantity;
+            });
+
+            const totalElement = document.getElementById("finalTotal");
+            totalElement.innerText = total;
+
+            const paymentMethods = document.querySelectorAll('input[name="payment"]');
+
+            paymentMethods.forEach(method => {
+                method.addEventListener("change", updateTotal);
+            });
+
+            function updateTotal() {
+                let selectedMethod = document.querySelector('input[name="payment"]:checked');
+
+                let finalAmount = total;
+
+                if (selectedMethod && selectedMethod.value === "cod") {
+                    finalAmount += 20;
+                }
+
+                totalElement.innerText = finalAmount;
+            }
+
+            document.getElementById("payBtn").addEventListener("click", function () {
+
+                if (cart.length === 0) {
+                    alert("No items in cart");
+                    return;
+                }
+
+                let selectedMethod = document.querySelector('input[name="payment"]:checked');
+
+                if (!selectedMethod) {
+                    alert("Please select a payment method");
+                    return;
+                }
+
+                let selected = selectedMethod.value;
+
+                if (selected === "upi") {
+                    alert("Payment Successfull! Order Placed...");
+                // } else if (selected === "bank") {
+                //     alert("Redirecting to Net Banking...");
+                } 
+                else {
+                    alert("Order placed with Cash on Delivery");
+                }
+                localStorage.removeItem("cart");
+                window.location.href = "index.html";
+            });
+        });
+
+        //---------------------------------------
+    </script>
+
+</body>
+</html>

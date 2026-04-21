@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cart</title>
+    <link rel="stylesheet" href="style1.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+<!-- Header -->
+        <div class="header">
+            <div class="logo">
+                    <span>L</span>eafo<i class="fa-solid fa-plant-wilt"></i>a
+            </div>
+            <div class="links">
+                <a href="index.html">Home</a>
+                <div class="dropdown">
+                    <a href="#" id="productBtn">Products <i class="fa-solid fa-angle-down" style="color: white;"></i></a>
+
+                    <ul class="dropdown-menu" id="dropdownMenu">
+                        <li><a href="plants.html?category=plants">Plants</a></li>
+                        <li><a href="plants.html?category=pots">Pots</a></li>
+                    </ul>
+                </div>
+                <a href="contact.html">Contact</a>
+                <a href="cart.html"><i class="fa-solid fa-cart-arrow-down" style="color: white;"></i><span id="cartCount">0</span></a>
+            </div>
+        </div>
+        <h2 class="cart-heading">Your Cart <i class="fa-solid fa-cart-arrow-down" style="color: black;"></i></h2>
+    
+    <div class="cart-container">
+
+        <!-- HEADINGS -->
+        <div class="cart-header" id="cartHeader">
+            <p>Items</p>
+            <p>Edit</p>
+        </div>
+
+        <!-- ITEMS -->
+        <div id="cartItems"></div>
+
+        <img src="Images/empty-cart.jpg" id="cartimg">
+
+        <p id="emptyMsg" style="display: none; text-align: center; font-size: 20px;">
+            Your cart is empty
+        </p>
+
+        <button id="startShoppingBtn" style="display:none;" onclick="goShop()">
+            Start Shopping
+        </button>
+
+        <div class="total-container">
+            <p id="totalPrice"></p>
+            <button class="checkout-btn" onclick="handleCheckout()">Checkout</button>
+            <button class="clear-btn" onclick="clearCart()">Clear Cart</button>
+        </div>
+    </div>
+
+    <script>
+        // Product header dropdown
+        const btn = document.getElementById("productBtn");
+        const menu = document.getElementById("dropdownMenu");
+
+        btn.addEventListener("click", function(e) {
+            e.preventDefault(); // stop page jump
+            menu.classList.toggle("show");
+        });
+
+        document.addEventListener("click", function(e) {
+            if (!btn.contains(e.target) && !menu.contains(e.target)) {
+                menu.classList.remove("show");
+            }
+        });
+
+        window.addEventListener("load", function () {
+            const params = new URLSearchParams(window.location.search);
+            const category = params.get("category");
+
+            if (category) {
+                currentCategory = category;
+            }
+
+            applyFilters(); 
+        });
+
+        //------------- Cart Page --------------- 
+
+        let cart = JSON.parse(localStorage.getItem("cart")) || [];
+        let container = document.getElementById("cartItems");
+
+        function renderCart() {
+            container.innerHTML = "";
+
+            let total = 0;
+
+            const checkoutBtn = document.querySelector(".checkout-btn");
+            const clearBtn = document.querySelector(".clear-btn");
+            const emptyMsg = document.getElementById("emptyMsg");
+            const startBtn = document.getElementById("startShoppingBtn");
+            const cartHeader = document.getElementById("cartHeader");
+            const cartimg = document.getElementById("cartimg");
+           
+
+            // IF CART EMPTY
+            if (cart.length === 0) {
+                container.innerHTML = "";
+
+                emptyMsg.style.display = "block";
+                startBtn.style.display = "block";
+                cartimg.style.display = "block";
+
+                checkoutBtn.style.display = "none";
+                clearBtn.style.display = "none";
+                cartHeader.style.display = "none";
+
+
+                document.getElementById("totalPrice").innerText = "";
+                return;
+            }
+
+            // IF CART HAS ITEMS
+            emptyMsg.style.display = "none";
+            startBtn.style.display = "none";
+            cartimg.style.display = "none";
+
+            cartHeader.style.display = "flex";
+
+            checkoutBtn.style.display = "inline-block";
+            clearBtn.style.display = "inline-block";
+
+            cart.forEach((item, index) => {
+                total += item.price * item.qty;
+
+                container.innerHTML += `
+                    <div class="cart-item">
+
+                        <div class="cart-left">
+                            <img src="${item.image}">
+                            <div>
+                                <p>${item.name}</p>
+                                <p>₹${item.price}</p>
+                            </div>
+                        </div>
+
+                        <div class="cart-right">
+                            <button onclick="decrease(${index})">-</button>
+                            <span>${item.qty}</span>
+                            <button onclick="increase(${index})">+</button>
+                            <button onclick="removeItem(${index})">Remove</button>
+                        </div>
+
+                    </div>
+                `;
+            });
+
+            document.getElementById("totalPrice").innerText = "Total: ₹" + total;
+        }
+
+        function increase(index) {
+            cart[index].qty++;
+            updateCart();
+        }
+
+        function decrease(index) {
+            if (cart[index].qty > 1) {
+                cart[index].qty--;
+            } else {
+                cart.splice(index, 1);
+            }
+            updateCart();
+        }
+
+        function removeItem(index) {
+            cart.splice(index, 1);
+            localStorage.setItem("cart", JSON.stringify(cart));
+            renderCart();        
+            updateCartCount();
+
+        }
+
+        function updateCart() {
+            localStorage.setItem("cart", JSON.stringify(cart));
+            renderCart();
+        }
+
+        function checkout() {
+            localStorage.removeItem("cart");
+            location.reload();
+        }
+
+        function clearCart() {
+            localStorage.removeItem("cart");
+            renderCart();
+            updateCartCount();
+            location.reload();
+        }
+
+        function goShop() {
+            window.location.href = "plants.html";
+        }
+
+        renderCart();
+
+        function updateCartCount() {
+                let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+                let count = 0;
+
+                cart.forEach(item => {
+                    count += item.qty;
+                });
+
+                let badge = document.getElementById("cartCount");
+
+                if (badge) {
+                    badge.innerText = count;
+                }
+            }
+        updateCartCount();
+
+
+        //---------------- Checkout Code -----------------
+        function handleCheckout() {
+            let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+            if (cart.length === 0) {
+                alert("Your cart is empty. Please add items before checkout.");
+            } else {
+                window.location.href = "payment.html";
+            }
+        }   
+
+        // -------------- Popup Function code -----------------
+        function showPopup(message) {
+            let popup = document.getElementById("popupMsg");
+
+            popup.innerText = message;
+            popup.style.display = "block";
+
+            setTimeout(() => {
+                popup.style.display = "none";
+            }, 2000);
+        }
+
+        // No Empty Cart Checkout
+        // const checkoutBtn = document.getElementById("checkoutBtn");
+        // const emptyMsg = document.getElementById("emptyMsg");
+
+        // checkoutBtn.addEventListener("click", function() {
+        //     let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+        //     if (cart.length === 0) {
+        //         emptyMsg.style.display = "block";
+
+        //         // hide after 2 seconds (optional)
+        //         setTimeout(() => {
+        //             emptyMsg.style.display = "none";
+        //         }, 2000);
+
+        //     } else {
+        //         alert("Proceeding to checkout..."); 
+        //     }
+        // });
+    </script>
+
+</body>
+</html>
